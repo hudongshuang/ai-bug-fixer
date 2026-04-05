@@ -111,7 +111,7 @@ runner 需要：
 - 将 issue 中的文本报错信息纳入 prompt
 - 提取 issue 中的图片 URL，并先下载到本地工作区
 - 使用本地图片文件通过 `codex exec --image <FILE>` 传给 Codex
-- 调用 `codex exec`
+- 通过标准输入将 prompt 传给 `codex exec`
 - 在执行过程中定期更新 `heartbeat_at`
 - 采集标准输出和错误输出摘要
 

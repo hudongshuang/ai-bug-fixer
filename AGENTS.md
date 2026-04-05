@@ -6,11 +6,11 @@
 
 按以下顺序对齐：
 
-1. `PRD_AI_Bug_Fix_MVP.md`
-2. `DEV_GUIDE_AI_BUG_FIX_MVP.md`
-3. `specs/1.bootstrap-and-storage.md`
-4. `specs/2.webhook-and-queue.md`
-5. `specs/3.runner-and-pr-flow.md`
+1. `doc/产品文档.md`
+2. `doc/开发文档.md`
+3. `specs/01-项目骨架与基础存储.md`
+4. `specs/02-Webhook入队、幂等与任务队列.md`
+5. `specs/03-执行层、Git认证与DraftPR闭环.md`
 
 ## 核心约束
 
