@@ -126,12 +126,20 @@ GET /health
 
 ## Webhook 联调
 
+GitHub Webhook 需要回调到你的本地服务。  
+`ngrok` 可以把本机的 `localhost:3033` 临时映射成一个公网可访问的 HTTPS 地址，这样 GitHub 才能把 webhook 请求转发到你的电脑。
+
 如果需要从 GitHub 联调本地服务，建议流程如下：
 
 1. 启动本地服务
-2. 使用 ngrok 或同类工具暴露 `3033` 端口
-3. 在目标仓库中配置 GitHub Webhook
-4. Payload URL 指向：
+2. 在另一个终端执行：
+
+```bash
+ngrok http 3033
+```
+
+3. 复制 `Forwarding` 中的 HTTPS 地址
+4. 在目标仓库中配置 GitHub Webhook，Payload URL 指向：
 
 ```text
 https://<your-ngrok-domain>/webhooks/github
@@ -142,8 +150,17 @@ https://<your-ngrok-domain>/webhooks/github
 
 说明：
 
-- 访问 `/` 返回 `200` 仅说明服务在线
+- `http://localhost:3033/health` 可访问，说明本地服务正常
+- `http://127.0.0.1:4040` 可查看 ngrok 请求详情
 - 真正验证自动修复流程时，需要看 `/webhooks/github` 的 POST 是否成功
+
+如果是第一次联调，建议先新建一个模板不完整的测试 Issue，再打上 `bug` 和 `ai-fix`，确认 GitHub Issue 能收到“模板不完整，已拒绝进入 AI 修复流程”之类的评论。
+
+ngrok 调试页：
+
+```text
+http://127.0.0.1:4040
+```
 
 ## Issue 模板要求
 
